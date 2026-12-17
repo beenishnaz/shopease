@@ -231,7 +231,7 @@ export default function AdminDashboard() {
                             Dashboard
                         </h2>
                         <p className="text-gray-500 mt-1">
-                            Welcome to ShopEase ERP Management
+                            Welcome to OUr ShopEase ERP Management
                         </p>
                     </div>
 
