@@ -1,26 +1,32 @@
 
 const jwt = require("jsonwebtoken");
 
-// User authentication middleware
 const authMiddleware = (req, res, next) => {
     try {
+        const authHeader = req.headers.authorization;
 
-        // Request header se token lena
-        const token = req.headers.authorization?.split(" ")[1];
-
-        if (!token) {
+        if (!authHeader || !authHeader.startsWith("Bearer ")) {
             return res.status(401).json({
-                message: "Access denied"
+                message: "Access token is required"
             });
         }
 
-        // Token verify karna
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        const token = authHeader.split(" ")[1];
 
-        // User ID request mein store karna
+        const decoded = jwt.verify(
+            token,
+            process.env.JWT_SECRET
+        );
+
+        if (!decoded.userId) {
+            return res.status(401).json({
+                message: "Invalid token payload"
+            });
+        }
+
         req.userId = decoded.userId;
+        req.userRole = decoded.role;
 
-        // Next middleware ya controller par jana
         next();
 
     } catch (error) {
